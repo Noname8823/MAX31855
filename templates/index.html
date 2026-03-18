@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giám sát nhiệt độ MAX31855</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Giám sát nhiệt độ ESP32</h1>
+
+    <div class="card">
+      <h2>Nhiệt độ đầu dò</h2>
+      <p id="tempC">-- °C</p>
+    </div>
+  </div>
+
+  <script>
+    async function loadData() {
+      try {
+        const response = await fetch("/data");
+        const data = await response.json();
+        document.getElementById("tempC").textContent = data.tempC.toFixed(2) + " °C";
+      } catch (error) {
+        console.error("Loi lay du lieu:", error);
+      }
+    }
+
+    loadData();
+    setInterval(loadData, 2000);
+  </script>
+</body>
+</html>
